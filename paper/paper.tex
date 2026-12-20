@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\emergencystretch=1em
+\usepackage[hidelinks]{hyperref}
+\addtolength{\textwidth}{.46in}
+\addtolength{\oddsidemargin}{-.23in}
+\addtolength{\evensidemargin}{-.23in}
+\addtolength{\textheight}{.36in}
+\addtolength{\topmargin}{-.10in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\R}{\mathbb R}
+\title[Quantum backflow with finite resolution]{Quantum backflow with finite detector resolution}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\date{}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Can finite spatial resolution eliminate quantum backflow? For the Gaussian flux operator of Yearsley et al., I prove that maximal backflow decreases strictly with detector width $a$ and remains positive at every finite width. Its large-width equivalent is $C/a^2$, where $C$ is determined by the spatially averaged Gaussian current. For every $a>0$ the essential spectrum is $[0,1]$ and there are infinitely many negative eigenvalues. Their absolute values are summable. After multiplication by $a^2$ the entire negative eigenvalue sequence converges in $\ell^1$.
+\end{abstract}
+\maketitle
+
+\section{The detector model and main result}
+A free quantum particle with momentum supported on the positive half-line can have negative integrated probability current. Bracken and Melloy \cite{bm} studied the ideal sharp-position version. To describe finite detector resolution, Yearsley, Halliwell, Hartshorn and Whitby \cite[\S V]{yh12} replaced sharp half-line projections with Gaussian-smoothed effects. In dimensionless variables their self-adjoint flux operator on $L^2(\R_+)$ has integral kernel
+\begin{equation}\label{ker}
+ K_a(u,v)=\frac{1}{\pi}\frac{\sin(u^2-v^2)}{u-v}
+           \exp\bigl(-a^2(u-v)^2\bigr), \qquad a\ge0.
+\end{equation}
+The diagonal value is $2u/\pi$. The physical parameter is $a^2=2m_{\rm phys}\sigma^2/(\hbar T)$, where $\sigma$ is position resolution and $T$ the measurement duration. I count flux to the right as positive. Thus maximal backflow is $-\lambda(a)$, where $\lambda(a)=\inf\sigma(K_a)$.
+
+Yearsley et al.\ \cite[Eqs.~(5.5)--(5.8)]{yh12} and Yearsley and Halliwell \cite[Eqs.~(23)--(25)]{yh13} conjectured suppression under smoothing and gave numerical evidence for inverse-square decay. Their large-width approximation already suggests replacing the sine by its argument. The difficulty is that the momenta in a minimizing state can depend on the width. Convergence on each fixed test function alone gives only one side of the desired limit.
+
+Two averages resolve this difficulty. Adding blur averages momentum-space modulations, so equality in a spectral minimum would require too many independent minimizers. After a change of scale the sine quotient itself averages quadratic phases. Each phase preserves orthonormality, giving a uniform comparison with the spatially averaged current.
+
+\begin{theorem}\label{main}
+The function $\lambda$ is strictly increasing on $[0,\infty)$, negative at every finite width and right-continuous at zero. As $a\to\infty$,
+\[
+ \lambda(a)=-Ca^{-2}+o(a^{-2}),\qquad
+ \frac{511}{110000}<C\le\frac1{16\pi}.
+\]
+Here $-C$ is the infimum over smooth, compactly supported unit vectors on $(0,\infty)$ of the quadratic form with kernel
+\[
+ L(u,v)=\pi^{-1}(u+v)e^{-(u-v)^2}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{discrete}
+For $a>0$ the essential spectrum of $K_a$ is $[0,1]$. Its negative eigenvalues, repeated with multiplicity and ordered from the bottom, form an infinite sequence $\lambda_1(a)\le\lambda_2(a)\le\cdots\uparrow0$. Each finite sum $\sum_{k=1}^m\lambda_k(a)$ increases strictly with $a>0$.
+\end{theorem}
+
+\begin{theorem}\label{seq}
+The closure of the form of $L$ defines a lower-bounded self-adjoint operator with infinitely many discrete negative eigenvalues $\ell_1\le\ell_2\le\cdots<0$. In particular $\ell_1=-C$. For $a>0$,
+\[
+ \sum_{k\ge1}a^2|\lambda_k(a)|\le\sum_{k\ge1}|\ell_k|\le\frac1{16\pi},
+ \qquad \lim_{a\to\infty}\sum_{k\ge1}|a^2\lambda_k(a)-\ell_k|=0.
+\]
+\end{theorem}
+
+Strict increase of $\lambda_1$ and $\lambda_1+\lambda_2$ alone does not imply strict increase of $\lambda_2$. Individual monotonicity beyond the first level and the exact sharp-detector constant remain outside these results.
+
+\subsection*{The coefficient and earlier work}
+With the Gaussian of width parameter one in Eveson, Fewster and Verch \cite[Eq.~(2.26), Tables~1 and~2]{efv}, set $\hbar=m_{\rm phys}=1$. Their kernel with Lebesgue measure is $(k+k')e^{-(k-k')^2/4}/(4\pi)$. The unitary substitution $k=2u$ gives exactly $L$, including the Jacobian. Their spatial quantum inequality gives the upper bound $1/(16\pi)$ for $C$, and their numerical estimate suggests $C\simeq0.00482957$. Bostelmann, Cadamuro and Lechner \cite[Theorem~1]{bcl} proved negativity for general nonzero real spatial smearing. Here the issue is the passage from the finite-time detector to this current, including the full negative spectrum. I give an explicit lower certificate and derive the trace estimate directly. In particular the inverse-square exponent in \cite{yh12,yh13} holds, but the coefficient cannot be one if the displayed asymptotic is read as equivalence.
+
+\section{The bounded flux and the limiting current}
+Use dimensionless momentum $p$ and position $X=i\partial_p$. Let $Q(X)$ be multiplication in position by the Gaussian CDF of standard deviation $\sqrt 2 a$ (or the half-line step if $a=0$). Let $P$ denote the projection to $p\ge0$. With Fourier convention $\widehat f(p)=(2\pi)^{-1/2}\int e^{-ipx}f(x)\,dx$, the full-line effects $A_\pm=e^{\pm ip^2}Q(X)e^{\mp ip^2}$ give
+\[
+ K_a=P(A_+-A_-)P\big|_{\operatorname{ran}P}.
+\]
+To see the kernel, the off-diagonal Fourier transform of $Q$ is $e^{-a^2(u-v)^2}/[2\pi i(u-v)]$ in the principal-value sense. Its delta term cancels in the difference, leaving~\eqref{ker}. In particular $-I\le K_a\le I$. For the sharp case see also Penz et al.\ \cite[Proposition~2]{penz}, with opposite sign. Fraccaro \cite{fraccaro} studies the essential spectrum at zero width in a recent preprint. The positive-width proof below uses the continuous range of the smoothed step.
+
+
+\subsection*{A positive form minus a trace-class operator}
+The next identity separates contributions from positive and negative values of an auxiliary momentum $s$. Completing the square gives
+\[
+ L(u,v)=\frac4{\pi^{3/2}}\int_{\R}s\,e^{-2(u-s)^2}e^{-2(v-s)^2}\,ds .
+\]
+Indeed the exponent is $-(u-v)^2-4(s-(u+v)/2)^2$. Write $\mathcal D=C_c^\infty(0,\infty)$ and set, for $s>0$,
+\[
+ (T_\pm f)(s)=\frac{2\sqrt{s}}{\pi^{3/4}}\int_0^\infty e^{-2(u\mp s)^2}f(u)\,du.
+\]
+Thus the form of $L$ on $\mathcal D$ is $\|T_+f\|^2-\|T_-f\|^2$. The adjoint of $T_+$ contains $\mathcal D$ in its domain because the adjoint integral on such tests decays at infinity like a Gaussian. Hence $T_+$ is closable. Moreover
+\[
+ \|T_-\|_{\rm HS}^2=\frac4{\pi^{3/2}}\int_0^\infty\!\int_0^\infty
+ s e^{-4(u+s)^2}\,du\,ds
+ =\frac2{\pi^{3/2}}\int_0^\infty r^2 e^{-4r^2}\,dr=\frac1{16\pi}.
+\]
+Consequently $B=T_-^*T_-$ is positive trace class. The closed form defines $\overline T_+^*\overline T_+-B$, also denoted $L$, and $\mathcal D$ is a form core. Compact perturbation excludes negative essential spectrum. For every finite orthonormal family in the form domain the sum of the forms is at least $-\operatorname{tr}B$. Applying this to negative eigenvectors bounds the total absolute negative spectrum.
+
+\subsection*{Dilation and phase averaging}
+For $a>0$ use the unitary $D_af(x)=a^{-1/2}f(x/a)$. Put $H_a=a^2D_aK_aD_a^*$ and $V_{a,t}f(x)=e^{itx^2/a^2}f(x)$. With $\sinc z=\sin(z)/z$ and $\sinc0=1$, the kernel of $H_a$ is
+\[
+ L(x,y)\sinc((x^2-y^2)/a^2).
+\]
+In particular for $f\in\mathcal D$,
+\begin{equation}\label{average}
+ \langle f,H_af\rangle=\tfrac12\int_{-1}^1
+ \langle V_{a,t}^* f,L V_{a,t}^* f\rangle\,dt .
+\end{equation}
+Here and below the right side uses forms. Each phase preserves $\mathcal D$. Thus $H_a$ dominates $-B_a$, where $B_a$ averages $V_{a,t}BV_{a,t}^*$ over the same interval. This average exists in trace norm by finite-rank approximation and strong continuity. Both sides of the inequality are bounded, so it extends by density. As $H_a+B_a\ge0$ and $B_a$ is compact, $K_a$ has no negative essential spectrum.
+
+\section{Negative test functions}
+Here is an explicit negative witness valid at every width, including zero. Take $0<\delta\le1$ with $a\delta\le1$, set $h=\delta/20$, and compress to the two normalized indicators of $[0,h]$ and $[\delta/2,\delta/2+h]$. Multiply the matrix of the compression by $\pi$. Its diagonals are at most $\delta^2/400$ and $21\delta^2/400$, respectively, by integrating $u+v$. The off-diagonal is at least $\delta^2/60$: on the cross rectangle, $u+v\ge\delta/2$, the Gaussian is at least $279/400$ by $e^{-x}\ge1-x$, and sinc is at least $945359/960000$ by $\sinc x\ge1-x^2/6$ and $|u^2-v^2|\le(11\delta/20)^2$. The product of these last two lower bounds is at least $2/3$. For coordinate vector $(1,-1/3)$ the unit Rayleigh quotient is therefore at most $-\delta^2/(400\pi)$. Smooth compact tests approximate the two indicators with convergence of the local integrals, since the kernels are bounded on a compact box. For $L$ the same witness works with $a=\delta=1$ and sinc absent. Thus $C>0$.
+
+For a stronger explicit lower certificate, let $f$ have consecutive constant values
+\[
+ \begin{gathered}
+ 84,47,16,-6,-19,-24,-22,-16,-9,-1,5,9,9,8,5,\\
+ 2,-1,-3,-4,-4,-3,-1,0,1,2,2,1,1,0,-1
+ \end{gathered}
+\]
+on the intervals $[i/10,(i+1)/10)$, $0\le i<30$, and zero elsewhere. Its squared norm is $1166$. For $M_k(f)=\iint f(u)f(v)(u+v)(u-v)^{2k}\,du\,dv$, the antiderivative uses
+\[
+ \partial_u\partial_v\bigl[(u+v)(u-v)^{2k+2}\bigr]
+ =-(2k+1)(2k+2)(u+v)(u-v)^{2k}.
+\]
+Write $f_i$ for the height on interval $i$ and $g_i=f_{i-1}-f_i$ at the 31 endpoints, with outside heights zero. Summing the four corner values on each rectangle gives
+\[
+ \frac{M_k(f)}{k!}=
+ \frac{-2\sum_{0\le i<j\le30}g_i g_j(i+j)(j-i)^{2k+2}}
+ {(2k+1)(2k+2)10^{2k+3}k!}.
+\]
+Taylor's remainder for $e^{-z}$ at $z\ge0$ bounds $\pi$ times the unnormalized Rayleigh numerator from above by $\sum_{k=0}^{27}(-1)^kM_k(f)/k!+M_{28}(|f|)/28!$. Dividing by $1166$ gives a rational number less than $-73/5000$, as verified by the accompanying exact moment calculation. Smooth approximation on the fixed support and $\pi<22/7$ now give $C>511/110000$.
+
+\section{There are infinitely many negative eigenvalues}
+Fix $a>0$. After removing the nonzero factors $e^{-a^2u^2}e^{-a^2v^2}/\pi$, the analytic kernel is
+\[
+ (u+v)e^{2a^2uv}\sinc(u^2-v^2).
+\]
+Its even-in-$u$, odd-in-$v$ part is
+\[
+ \bigl[v\cosh(2a^2uv)+u\sinh(2a^2uv)\bigr]\sinc(u^2-v^2).
+\]
+Evaluations of this part as functions of $v$ at any strictly increasing positive $u_1,\ldots,u_N$ are linearly independent. In a proposed relation take the largest $u_i$ with nonzero coefficient and let $v$ tend to $+\infty$ along $v^2-u_i^2=\pi/2+2\pi k$. Its term has order $e^{2a^2u_iv}/v$ with nonzero leading coefficient, and smaller $u$ terms are exponentially smaller. Thus the even/odd Taylor coefficient matrix at the origin has infinite rank: finite rank would give a finite-dimensional span of the analytic slices, as can be seen by expanding every $(N+1)$-row evaluation determinant at zero under a rank-$N$ hypothesis. All its Taylor coefficients are then zero by multilinearity, so the determinant vanishes identically. Independent slices would admit evaluation points with nonzero determinant. Restoring the separable nonvanishing even factors does not change this rank, because multiplication is invertible in the Taylor series rings.
+
+There are consequently invertible $N$-by-$N$ submatrices of mixed even/odd derivatives for every $N$. The full derivative evaluation matrix on the corresponding derivatives has diagonal blocks zero, since the original kernel changes sign under simultaneous reflection of $u$ and $v$. Its two off-diagonal blocks are $M$ and $M^{\mathsf T}$, hence it has $N$ negative directions. To realize these directions inside the half-line, choose a real $\psi\in C_c^\infty(1,2)$ of integral one and use the tests
+\[
+ f_{q,\varepsilon}(u)=(-1)^q\partial_u^q[\varepsilon^{-1}\psi(u/\varepsilon)]
+\]
+for the chosen derivative orders $q$. Integration by parts in both variables gives convergence of their form matrix to the derivative matrix. Its negative subspace persists for small $\varepsilon$ by finite-dimensional continuity. The tests need no uniform norm bound, since a negative definite restriction already implies injectivity on that subspace. The min--max principle gives at least $N$ negative eigenvalues. The same proof for $L$ uses $a=1$ and omits the sinc factor, so the largest exponential now dominates along the entire positive ray. In both cases discreteness below zero follows from Section~2.
+
+\section{Strict suppression and the scaling limit}
+For $a_2>a_1\ge0$, let $U_t f(u)=e^{itu}f(u)$. Multiplication of the difference kernel by the Gaussian for the additional width is exactly
+\[
+ K_{a_2}=\int U_t K_{a_1}U_t^*\,d\mu(t),
+\]
+with $\mu$ the centered Gaussian having characteristic function
+$\exp(-(a_2^2-a_1^2)d^2)$. The weak operator integral agrees on compact tests, hence everywhere by boundedness. It implies nondecreasing spectral bottom. For $a_1>0$, equality would force all modulations of a minimizing eigenvector for $a_2$ into the lowest eigenspace at $a_1$: a nonnegative integrand in the excess Rayleigh quotient vanishes for all $t$ by continuity and full support of $\mu$. This eigenspace is finite-dimensional, whereas distinct modulations of any nonzero vector are linearly independent. In fact a linear relation restricts a finite exponential polynomial to vanish on a positive-measure set where the vector is nonzero, so it vanishes identically. This proves strictness. Insert an intermediate positive width to prove strictness also against $a_1=0$. Testing compactly supported vectors and taking the infimum shows $\lambda(a)\to\lambda(0)$ at zero.
+
+For $m$-dimensional orthonormal frames, the same comparison of total Rayleigh values gives nondecreasing sums. At positive widths, equality would force all modulations of each vector of a minimizing frame to lie in the finite span of eigenvectors of $K_{a_1}$ with eigenvalues no greater than its $m$th eigenvalue. This follows from the minimum-trace principle, allowing a partially filled degenerate eigenspace at that value. The same independence contradiction proves strictness.
+
+For the equality case let $b$ be the $m$th level and write $K_{a_1}-bI=Y_+-Y_-$ using its positive and negative parts. For a rank-$m$ projection $E$ the excess over the minimum trace is
+\[
+ \operatorname{tr}(EY_+)+\operatorname{tr}((I-E)Y_-).
+\]
+Here $Y_-$ includes precisely the levels strictly below $b$ with their gaps. Both terms are nonnegative, and vanishing of the first forces the frame into the spectral subspace at or below $b$.
+
+\subsection*{The entire negative sequence}
+For each $m$ apply~\eqref{average} to every member of an orthonormal $m$-frame in $\mathcal D$. The phases preserve orthonormality. The minimum-trace principle for $L$ therefore gives
+\[
+ a^2\sum_{k=1}^m\lambda_k(a)\ge\sum_{k=1}^m\ell_k .
+\]
+Compact smooth frames suffice on the left by density and boundedness. For the reverse limiting inequality approximate the first $m$ eigenvectors of $L$ in form norm by tests in $\mathcal D$. Their Gram matrices tend to the identity, so orthonormalizing preserves form convergence. For each such fixed frame dominated convergence on its compact support sends the sum for $H_a$ to that for $L$. First let $a\to\infty$, then let the form error tend to zero. The partial sums converge, and subtraction gives $a^2\lambda_k(a)\to\ell_k$ for every fixed $k$.
+
+Changing signs and taking $m\to\infty$ gives the asserted trace bound. For any fixed cutoff $m$ the upper limit of the scaled absolute tail is therefore at most $\sum_{k>m}|\ell_k|$, by convergence of the first $m$ terms. The triangle inequality bounds the limiting tail error by twice this quantity, which tends to zero. This proves Theorem~\ref{seq}, and its first coordinate gives the large-width law of Theorem~\ref{main}.
+
+\section{Essential spectrum on the positive side}
+Let $B_R f(p)=f(p-R)$ and $V_R=e^{2iRp}$. In the coordinates conjugated by $B_R V_R$, the projection is $P_R=1_{\{p\ge -R\}}$, and the two effects are
+\[
+ e^{ip^2}Q(X)e^{-ip^2},\qquad
+ e^{-ip^2}Q(X-4R)e^{ip^2}.
+\]
+Here $B_R^*pB_R=p+R$, while the position translations arising from the free phases cancel at the plus endpoint and add at the minus endpoint. Since $V_R^* X V_R=X-2R$, the latter effect tends strongly to zero as $R\to\infty$; $P_R$ tends strongly to the identity. For $a>0$, multiplication by the CDF has every value in $[0,1]$ in its spectrum, including endpoint limits. For each such value, choose a sequence of unit approximate eigenvectors of the plus effect, say $g_n$ at spectral value $b$. Write $W_R=B_RV_R$. On the full line $W_R^*P(A_+-A_-)PW_R$ tends strongly to $A_+$. For each fixed $g_n$ choose $R_n$ so that the error of this convergence on $g_n$ is below $1/n$ and $\|1_{(-\infty,n)}W_{R_n}g_n\|<1/n$. The latter follows by translation of the momentum density. Then $PW_{R_n}g_n$ has norm tending to one and residual at $b$ bounded by $1/n+\|(A_+-b)g_n\|$. After normalization it tends weakly to zero by testing against compactly supported functions. Weyl's criterion puts all of $[0,1]$ in the essential spectrum; the upper bound $K_a\le I$ and the compact perturbation argument in Section~2 exclude any other essential points.
+
+\section*{Reproducibility and AI usage}
+Lean checks the integer margins of the two-interval witness and the order-27 Taylor certificate after clearing denominators. Python independently compares corner and binomial integration. The passage from the integrals to these finite checks and the spectral arguments are proved in the text.
+
+I used GPT-6.2 Astra Ultra and other OpenAI tools to develop the proofs, draft the manuscript and prepare the verification code.
+
+\begin{thebibliography}{9}
+\bibitem{bm}
+A.~J. Bracken and G.~F. Melloy, Probability backflow and a new dimensionless
+quantum number, \href{https://doi.org/10.1088/0305-4470/27/6/040}{J. Phys. A 27 (1994), 2197--2211}.
+\bibitem{yh12}
+J.~M. Yearsley, J.~J. Halliwell, R.~Hartshorn and A.~Whitby,
+Analytical examples, measurement models, and classical limit of quantum
+backflow, Phys. Rev. A 86 (2012), 042116,
+\href{https://arxiv.org/abs/1202.1783}{arXiv:1202.1783}.
+\bibitem{yh13}
+J.~M. Yearsley and J.~J. Halliwell, An introduction to the quantum backflow
+effect, \href{https://arxiv.org/abs/1301.4893}{arXiv:1301.4893} (2013).
+\bibitem{efv}
+S.~P. Eveson, C.~J. Fewster and R. Verch, Quantum inequalities in quantum mechanics, \href{https://doi.org/10.1007/s00023-005-0197-9}{Ann. Henri Poincar\'e 6 (2005), 1--30}, \href{https://arxiv.org/abs/math-ph/0312046}{arXiv:math-ph/0312046}.
+\bibitem{bcl}
+H. Bostelmann, D. Cadamuro and G. Lechner, Quantum backflow and scattering,
+\href{https://doi.org/10.1103/PhysRevA.96.012112}{Phys. Rev. A 96 (2017), 012112}.
+\bibitem{penz}
+M. Penz, G. Gr\"ubl, S. Kreidl and P. Wagner, A new approach to quantum backflow,
+\href{https://arxiv.org/abs/quant-ph/0511109}{arXiv:quant-ph/0511109}.
+\bibitem{fraccaro}
+N. Fraccaro, The Bracken--Melloy operator: Essential spectrum, existence and simplicity, \href{https://hexagonmath.org/pdf/2612.02160v1}{Hexagon 2612.02160v1} (2026).
+\end{thebibliography}
+\end{document}

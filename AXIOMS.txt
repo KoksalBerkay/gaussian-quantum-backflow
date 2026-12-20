@@ -1,0 +1,12 @@
+'sinc_bound_numerator' does not depend on any axioms
+'gaussian_bound_numerator' does not depend on any axioms
+'product_bound' does not depend on any axioms
+'negative_rayleigh_numerator' does not depend on any axioms
+'negative_rayleigh_ratio' does not depend on any axioms
+'improved_lower_coefficient' does not depend on any axioms
+'trace_factor' does not depend on any axioms
+'norm_certificate' does not depend on any axioms
+'common_denominator' does not depend on any axioms
+'signed_rows' does not depend on any axioms
+'unsigned_rows' does not depend on any axioms
+'certificate' does not depend on any axioms
